@@ -1,7 +1,7 @@
 package ec.edu.utpl.carreras.computacion.proava;
 
-public class TimerTask {
-    private final String name;
+public class TimerTask implements Runnable {
+private final String name;
     private int seconds;
 
     public TimerTask(String name, int seconds) {
@@ -9,15 +9,21 @@ public class TimerTask {
         this.seconds = seconds;
     }
 
+    @Override
     public void run() {
-        while(seconds > 0) {
+        while (seconds > 0) {
             System.out.printf("%s: %d segundos restantes%n", name, seconds);
-            seconds --;
+            seconds--;
             try {
-                Thread.sleep(1000); // Esto es lo que permite que se mezclen
+                Thread.sleep(1000); // Pausa real de 1 segundo
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                Thread.currentThread().interrupt();
+                return;
             }
         }
+                // Mensaje final por cada hilo (nuevo en Parte 4)
+                System.out.printf("%s: ¡Tiempo!%n", name);
     }
 }
+
+

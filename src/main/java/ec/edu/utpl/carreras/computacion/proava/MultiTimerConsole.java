@@ -9,12 +9,24 @@ public class MultiTimerConsole {
         TimerTask timerB = new TimerTask("Temporizador B", 5);
         TimerTask timerC = new TimerTask("Temporizador C", 3);
 
-        // Lambda: () -> expresión – implementa Runnable en línea
-        new Thread(timerA::run, "Hilo-A").start();
-        new Thread(() -> timerB.run(), "Hilo-B").start();
-        new Thread(() -> timerC.run(), "Hilo-C").start();
+        Thread hiloA = new Thread(() -> timerA.run(), "Hilo-A");
+        Thread hiloB = new Thread(() -> timerB.run(), "Hilo-B");
+        Thread hiloC = new Thread(() -> timerC.run(), "Hilo-C");
 
-        // Equivalente con referencia de método (forma más compacta):
-        // new Thread(timerA::run, "Hilo-A").start();
+        hiloA.start();
+        hiloB.start();
+        hiloC.start();
+
+        try {
+            hiloA.join();
+            hiloB.join();
+            hiloC.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        // Este mensaje SOLO saldrá cuando todos los hilos terminen
+        System.out.println(">>> Todos los temporizadores han finalizado.");
     }
 }
+
