@@ -13,6 +13,11 @@ public class TimerTask {
         while(seconds > 0) {
             System.out.printf("%s: %d segundos restantes%n", name, seconds);
             seconds --;
+            try {
+                Thread.sleep(1000); // Esto es lo que permite que se mezclen
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
     }
 }
